@@ -1,143 +1,141 @@
 ---
-title: Build a React app from Scratch
+title: Создание приложения React с нуля
 ---
 
 <Intro>
 
-If your app has constraints not well-served by existing frameworks, you prefer to build your own framework, or you just want to learn the basics of a React app, you can build a React app from scratch.
-
+Если ваше приложение имеет требования, которые плохо поддерживаются существующими фреймворками, вы предпочитаете создать собственный фреймворк или просто хотите изучить основы приложения React, вы можете создать приложение React с нуля.
 </Intro>
 
 <DeepDive>
 
-#### Consider using a framework {/*consider-using-a-framework*/}
+#### Рассмотрите возможность использования фреймворка {/*consider-using-a-framework*/}
 
-Starting from scratch is an easy way to get started using React, but a major tradeoff to be aware of is that going this route is often the same as building your own adhoc framework. As your requirements evolve, you may need to solve more framework-like problems that our recommended frameworks already have well developed and supported solutions for. 
+Начать с нуля — это простой способ начать использовать React, но важный компромисс, о котором следует знать: этот путь часто равносилен созданию собственного ad hoc фреймворка. По мере развития ваших требований вам может потребоваться решать задачи, характерные для фреймворков, для которых в рекомендуемых нами фреймворках уже есть хорошо разработанные и поддерживаемые решения.
 
-For example, if in the future your app needs support for server-side rendering (SSR), static site generation (SSG), and/or React Server Components (RSC), you will have to implement those on your own. Similarly, future React features that require integrating at the framework level will have to be implemented on your own if you want to use them.
+Например, если в будущем вашему приложению понадобится поддержка серверного рендеринга (SSR), генерации статических сайтов (SSG) и/или React Server Components (RSC), вам придется реализовывать их самостоятельно. Аналогично, будущие функции React, требующие интеграции на уровне фреймворка, также придется реализовывать самостоятельно, если вы захотите их использовать.
 
-Our recommended frameworks also help you build better performing apps. For example, reducing or eliminating waterfalls from network requests makes for a better user experience. This might not be a high priority when you are building a toy project, but if your app gains users you may want to improve its performance.
+Рекомендуемые нами фреймворки также помогают создавать приложения с более высокой производительностью. Например, сокращение или устранение каскадов сетевых запросов улучшает пользовательский опыт. Это может не быть высоким приоритетом при создании учебного проекта, но если ваше приложение наберет пользователей, вам может потребоваться улучшить его производительность.
 
-Going this route also makes it more difficult to get support, since the way you develop routing, data-fetching, and other features will be unique to your situation. You should only choose this option if you are comfortable tackling these problems on your own, or if you’re confident that you will never need these features.
+Выбор этого пути также затрудняет получение поддержки, поскольку способ разработки маршрутизации, получения данных и других функций будет уникальным для вашей ситуации. Вы должны выбирать этот вариант только в том случае, если вы готовы решать эти проблемы самостоятельно или уверены, что эти функции вам никогда не понадобятся.
 
-For a list of recommended frameworks, check out [Creating a React App](/learn/creating-a-react-app).
+Список рекомендуемых фреймворков см. в разделе  [Создание приложения React](/learn/creating-a-react-app).
 
 </DeepDive>
 
 
-## Step 1: Install a build tool {/*step-1-install-a-build-tool*/}
+## Шаг 1: Установите инструмент сборки {/*step-1-install-a-build-tool*/}
 
-The first step is to install a build tool like `vite`, `parcel`, or `rsbuild`. These build tools provide features to package and run source code, provide a development server for local development and a build command to deploy your app to a production server.
+Первый шаг — установить инструмент сборки, такой как `vite`, `parcel`, или `rsbuild`. Эти инструменты сборки предоставляют возможности для упаковки и запуска исходного кода, предоставляют сервер разработки для локальной разработки и команду сборки для развертывания вашего приложения на production-сервере.
 
 ### Vite {/*vite*/}
 
-[Vite](https://vite.dev/) is a build tool that aims to provide a faster and leaner development experience for modern web projects.
+[Vite](https://vite.dev/) это инструмент сборки, цель которого — обеспечить более быстрый и легковесный процесс разработки для современных веб-проектов.
 
 <TerminalBlock>
 {`npm create vite@latest my-app -- --template react`}
 </TerminalBlock>
 
-Vite is opinionated and comes with sensible defaults out of the box. Vite has a rich ecosystem of plugins to support fast refresh, JSX,  Babel/SWC, and other common features. See Vite's [React plugin](https://vite.dev/plugins/#vitejs-plugin-react) or [React SWC plugin](https://vite.dev/plugins/#vitejs-plugin-react-swc) and [React SSR example project](https://vite.dev/guide/ssr.html#example-projects) to get started.
+Vite имеет четкую концепцию и поставляется с продуманными настройками по умолчанию из коробки. Vite имеет богатую экосистему плагинов для поддержки быстрого обновления (fast refresh), JSX, Babel/SWC и других распространенных возможностей. Ознакомьтесь с [плагином React](https://vite.dev/plugins/#vitejs-plugin-react) или [плагином React SWC](https://vite.dev/plugins/#vitejs-plugin-react-swc) для Vite и [примером проекта React SSR](https://vite.dev/guide/ssr.html#example-projects), чтобы начать работу.
 
-Vite is already being used as a build tool in one of our [recommended frameworks](/learn/creating-a-react-app): [React Router](https://reactrouter.com/start/framework/installation).
+Vite уже используется в качестве инструмента сборки в одном из [рекомендуемых нами фреймворков](/learn/creating-a-react-app): [React Router](https://reactrouter.com/start/framework/installation).
 
 ### Parcel {/*parcel*/}
 
-[Parcel](https://parceljs.org/) combines a great out-of-the-box development experience with a scalable architecture that can take your project from just getting started to massive production applications.
+[Parcel](https://parceljs.org/) сочетает в себе отличный опыт разработки из коробки с масштабируемой архитектурой, которая может провести ваш проект от самого начала до крупного production-приложения.
 
 <TerminalBlock>
 {`npm install --save-dev parcel`}
 </TerminalBlock>
 
-Parcel supports fast refresh, JSX, TypeScript, Flow, and styling out of the box. See [Parcel's React recipe](https://parceljs.org/recipes/react/#getting-started) to get started.
+Parcel поддерживает быстрое обновление (fast refresh), JSX, TypeScript, Flow и стилизацию из коробки. Ознакомьтесь с [рецептом React от Parcel](https://parceljs.org/recipes/react/#getting-started) чтобы начать работу.
 
 ### Rsbuild {/*rsbuild*/}
 
-[Rsbuild](https://rsbuild.dev/) is an Rspack-powered build tool that provides a seamless development experience for React applications. It comes with carefully tuned defaults and performance optimizations ready to use.
+[Rsbuild](https://rsbuild.dev/) это инструмент сборки на базе Rspack, который обеспечивает бесшовный опыт разработки приложений React. Он поставляется с тщательно настроенными параметрами по умолчанию и готовыми к использованию оптимизациями производительности.
 
 <TerminalBlock>
 {`npx create-rsbuild --template react`}
 </TerminalBlock>
 
-Rsbuild includes built-in support for React features like fast refresh, JSX, TypeScript, and styling. See [Rsbuild's React guide](https://rsbuild.dev/guide/framework/react) to get started.
+Rsbuild включает встроенную поддержку таких возможностей React, как быстрое обновление (fast refresh), JSX, TypeScript и стилизация. Ознакомьтесь с [руководством Rsbuild по React](https://rsbuild.dev/guide/framework/react), чтобы начать работу.
 
 <Note>
 
-#### Metro for React Native {/*react-native*/}
+#### Metro для React Native {/*react-native*/}
 
-If you're starting from scratch with React Native you'll need to use [Metro](https://metrobundler.dev/), the JavaScript bundler for React Native. Metro supports bundling for platforms like iOS and Android, but lacks many features when compared to the tools here. We recommend starting with Vite, Parcel, or Rsbuild unless your project requires React Native support.
+Если вы начинаете с нуля с React Native, вам понадобится [Metro](https://metrobundler.dev/) — JavaScript-бандлер для React Native. Metro поддерживает бандлинг для таких платформ, как iOS и Android, но по сравнению с представленными здесь инструментами не имеет многих возможностей. Мы рекомендуем начать с Vite, Parcel или Rsbuild, если только ваш проект не требует поддержки React Native.
 
 </Note>
 
-## Step 2: Build Common Application Patterns {/*step-2-build-common-application-patterns*/}
+## Шаг 2: Реализация распространенных паттернов приложений {/*step-2-build-common-application-patterns*/}
 
-The build tools listed above start off with a client-only, single-page app (SPA), but don't include any further solutions for common functionality like routing, data fetching, or styling.
+Перечисленные выше инструменты сборки начинают с клиентского одностраничного приложения (SPA), но не включают дополнительных решений для распространенных функций, таких как маршрутизация, получение данных или стилизация.
 
-The React ecosystem includes many tools for these problems. We've listed a few that are widely used as a starting point, but feel free to choose other tools if those work better for you.
+Экосистема React включает множество инструментов для решения этих задач. Мы перечислили несколько широко используемых в качестве отправной точки, но вы можете выбрать другие инструменты, если они лучше подходят для ваших целей.
 
-### Routing {/*routing*/}
+### Маршрутизация {/*routing*/}
 
-Routing determines what content or pages to display when a user visits a particular URL. You need to set up a router to map URLs to different parts of your app. You'll also need to handle nested routes, route parameters, and query parameters.  Routers can be configured within your code, or defined based on your component folder and file structures.
+Маршрутизация определяет, какой контент или страницы отображать, когда пользователь посещает определенный URL. Вам необходимо настроить роутер, чтобы сопоставить URL с различными частями вашего приложения. Вам также потребуется обрабатывать вложенные маршруты, параметры маршрутов и параметры запросов. Роутеры можно настроить в коде или определить на основе структуры папок компонентов и файлов.
 
-Routers are a core part of modern applications, and are usually integrated with data fetching (including prefetching data for a whole page for faster loading), code splitting (to minimize client bundle sizes), and page rendering approaches (to decide how each page gets generated).
+Роутеры являются ключевой частью современных приложений и обычно интегрированы с получением данных (включая предварительное получение данных для всей страницы для более быстрой загрузки), разделением кода (для минимизации размера клиентских бандлов) и подходами к рендерингу страниц (для определения способа генерации каждой страницы).
 
-We suggest using:
+Мы рекомендуем использовать:
 
 - [React Router](https://reactrouter.com/start/data/custom)
 - [Tanstack Router](https://tanstack.com/router/latest)
 
 
-### Data Fetching {/*data-fetching*/}
+### Получение данных {/*data-fetching*/}
 
-Fetching data from a server or other data source is a key part of most applications. Doing this properly requires handling loading states, error states, and caching the fetched data, which can be complex.
+Получение данных с сервера или другого источника данных является ключевой частью большинства приложений. Для правильного выполнения этой задачи необходимо обрабатывать состояния загрузки, состояния ошибок и кэшировать полученные данные, что может быть сложной задачей.
 
-Purpose-built data fetching libraries do the hard work of fetching and caching the data for you, letting you focus on what data your app needs and how to display it.  These libraries are typically used directly in your components, but can also be integrated into routing loaders for faster pre-fetching and better performance, and in server rendering as well.
+Специализированные библиотеки для получения данных берут на себя трудную работу по получению и кэшированию данных, позволяя вам сосредоточиться на том, какие данные нужны вашему приложению и как их отображать. Эти библиотеки обычно используются непосредственно в компонентах, но также могут быть интегрированы в загрузчики роутера для более быстрой предварительной загрузки и лучшей производительности, а также в серверный рендеринг.
 
-Note that fetching data directly in components can lead to slower loading times due to network request waterfalls, so we recommend prefetching data in router loaders or on the server as much as possible!  This allows a page's data to be fetched all at once as the page is being displayed.
+Обратите внимание, что получение данных непосредственно в компонентах может привести к замедлению времени загрузки из-за каскадов сетевых запросов, поэтому мы рекомендуем по возможности предварительно загружать данные в загрузчиках роутера или на сервере! Это позволяет получать все данные страницы одновременно в момент ее отображения.
 
-If you're fetching data from most backends or REST-style APIs, we suggest using:
+Если вы получаете данные из большинства бэкендов или REST-подобных API, мы рекомендуем использовать:
 
 - [React Query](https://react-query.tanstack.com/)
 - [SWR](https://swr.vercel.app/)
 - [RTK Query](https://redux-toolkit.js.org/rtk-query/overview)
 
-If you're fetching data from a GraphQL API, we suggest using:
-
+Если вы получаете данные из GraphQL API, мы рекомендуем использовать:
+- 
 - [Apollo](https://www.apollographql.com/docs/react)
 - [Relay](https://relay.dev/)
 
 
-### Code-splitting {/*code-splitting*/}
+### Разделение кода {/*code-splitting*/}
 
-Code-splitting is the process of breaking your app into smaller bundles that can be loaded on demand. An app's code size increases with every new feature and additional dependency. Apps can become slow to load because all of the code for the entire app needs to be sent before it can be used. Caching, reducing features/dependencies, and moving some code to run on the server can help mitigate slow loading but are incomplete solutions that can sacrifice functionality if overused.
+Разделение кода — это процесс разбиения вашего приложения на более мелкие бандлы, которые можно загружать по требованию. Размер кода приложения увеличивается с каждой новой функцией и дополнительной зависимостью. Приложения могут загружаться медленно, потому что весь код всего приложения должен быть загружен, прежде чем его можно будет использовать. Кэширование, сокращение функций/зависимостей и перенос части кода для выполнения на сервере могут помочь смягчить медленную загрузку, но это неполные решения, которые могут принести в жертву функциональность при чрезмерном использовании.
 
-Similarly, if you rely on the apps using your framework to split the code, you might encounter situations where loading becomes slower than if no code splitting were happening at all. For example, [lazily loading](/reference/react/lazy) a chart delays sending the code needed to render the chart, splitting the chart code from the rest of the app. [Parcel supports code splitting with React.lazy](https://parceljs.org/recipes/react/#code-splitting). However, if the chart loads its data *after* it has been initially rendered you are now waiting twice. This is a waterfall: rather than fetching the data for the chart and sending the code to render it simultaneously, you must wait for each step to complete one after the other.
+Аналогично, если вы полагаетесь на то, что приложения, использующие ваш фреймворк, будут разделять код, вы можете столкнуться с ситуациями, когда загрузка становится медленнее, чем если бы разделение кода вообще не происходило. Например, [отложенная загрузка](/reference/react/lazy) графика задерживает отправку кода, необходимого для его рендеринга, отделяя код графика от остальной части приложения. [Parcel поддерживает разделение кода с помощью React.lazy](https://parceljs.org/recipes/react/#code-splitting). Однако, если график загружает свои данные после первоначального рендеринга, вам приходится ждать дважды. Это каскад: вместо того чтобы одновременно получать данные для графика и отправлять код для его рендеринга, вы должны ждать завершения каждого шага один за другим.
 
-Splitting code by route, when integrated with bundling and data fetching, can reduce the initial load time of your app and the time it takes for the largest visible content of the app to render ([Largest Contentful Paint](https://web.dev/articles/lcp)).
+Разделение кода по маршрутам в сочетании с бандлингом и получением данных может сократить время первоначальной загрузки вашего приложения и время, необходимое для рендеринга самого большого видимого контента приложения ([Largest Contentful Paint](https://web.dev/articles/lcp)).
 
-For code-splitting instructions, see your build tool docs:
-- [Vite build optimizations](https://vite.dev/guide/features.html#build-optimizations)
-- [Parcel code splitting](https://parceljs.org/features/code-splitting/)
-- [Rsbuild code splitting](https://rsbuild.dev/guide/optimization/code-splitting)
+Инструкции по разделению кода см. в документации вашего инструмента сборки:
+- [Оптимизация сборки Vite](https://vite.dev/guide/features.html#build-optimizations)
+- [Разделение кода Parcel](https://parceljs.org/features/code-splitting/)
+- [Разделение кода Rsbuild](https://rsbuild.dev/guide/optimization/code-splitting)
 
-### Improving Application Performance {/*improving-application-performance*/}
+### Повышение производительности приложения {/*improving-application-performance*/}
 
-Since the build tool you select only support single page apps (SPAs) you'll need to implement other [rendering patterns](https://www.patterns.dev/vanilla/rendering-patterns) like server-side rendering (SSR), static site generation (SSG), and/or React Server Components (RSC). Even if you don't need these features at first, in the future there may be some routes that would benefit SSR, SSG or RSC.
+Поскольку выбранный вами инструмент сборки поддерживает только одностраничные приложения (SPA), вам потребуется реализовать другие [паттерны рендеринга](https://www.patterns.dev/vanilla/rendering-patterns), такие как серверный рендеринг (SSR), генерация статических сайтов (SSG) и/или React Server Components (RSC). Даже если вам сначала не нужны эти возможности, в будущем могут появиться маршруты, которым будут полезны SSR, SSG или RSC.
 
-* **Single-page apps (SPA)** load a single HTML page and dynamically updates the page as the user interacts with the app. SPAs are easier to get started with, but they can have slower initial load times. SPAs are the default architecture for most build tools.
+* **Одностраничные приложения (SPA)** загружают одну HTML-страницу и динамически обновляют страницу по мере взаимодействия пользователя с приложением. SPA проще начать разрабатывать, но они могут иметь более медленное время первоначальной загрузки. SPA являются архитектурой по умолчанию для большинства инструментов сборки.
 
-* **Streaming Server-side rendering (SSR)** renders a page on the server and sends the fully rendered page to the client. SSR can improve performance, but it can be more complex to set up and maintain than a single-page app. With the addition of streaming, SSR can be very complex to set up and maintain. See [Vite's SSR guide]( https://vite.dev/guide/ssr).
+* **Потоковый серверный рендеринг (SSR)** выполняет рендеринг страницы на сервере и отправляет полностью отрендеренную страницу клиенту. SSR может улучшить производительность, но его настройка и поддержка могут быть более сложными, чем у одностраничного приложения. С добавлением потоковой передачи SSR может быть очень сложным в настройке и поддержке. См. [руководство Vite по SSR]( https://vite.dev/guide/ssr).
 
-* **Static site generation (SSG)** generates static HTML files for your app at build time. SSG can improve performance, but it can be more complex to set up and maintain than server-side rendering. See [Vite's SSG guide](https://vite.dev/guide/ssr.html#pre-rendering-ssg).
+* **Генерация статических сайтов (SSG)** генерирует статические HTML-файлы для вашего приложения во время сборки. SSG может улучшить производительность, но его настройка и поддержка могут быть более сложными, чем у серверного рендеринга. См. [руководство Vite по SSG](https://vite.dev/guide/ssr.html#pre-rendering-ssg).
 
-* **React Server Components (RSC)** lets you mix build-time, server-only, and interactive components in a single React tree. RSC can improve performance, but it currently requires deep expertise to set up and maintain. See [Parcel's RSC examples](https://github.com/parcel-bundler/rsc-examples).
+* **React Server Components (RSC)** позволяют комбинировать компоненты времени сборки, только серверные и интерактивные компоненты в одном React-дереве. RSC могут улучшить производительность, но в настоящее время требуют глубокой экспертизы для настройки и поддержки. См. [примеры RSC от Parcel](https://github.com/parcel-bundler/rsc-examples).
+Ваши стратегии рендеринга должны интегрироваться с вашим роутером, чтобы приложения, созданные с помощью вашего фреймворка, могли выбирать стратегию рендеринга на уровне отдельных маршрутов. Это позволит использовать различные стратегии рендеринга без необходимости переписывать все приложение. Например, целевая страница вашего приложения может выиграть от статической генерации (SSG), в то время как страница с лентой контента может лучше всего работать с серверным рендерингом.
 
-Your rendering strategies need to integrate with your router so apps built with your framework can choose the rendering strategy on a per-route level. This will enable different rendering strategies without having to rewrite your whole app. For example, the landing page for your app might benefit from being statically generated (SSG), while a page with a content feed might perform best with server-side rendering. 
+Использование правильной стратегии рендеринга для правильных маршрутов может сократить время до получения первого байта контента ([Time to First Byte](https://web.dev/articles/ttfb)), время до рендеринга первого фрагмента контента ([First Contentful Paint](https://web.dev/articles/fcp)) и время до рендеринга самого большого видимого контента приложения ([Largest Contentful Paint](https://web.dev/articles/lcp)).
 
-Using the right rendering strategy for the right routes can decrease the time it takes for the first byte of content to be loaded ([Time to First Byte](https://web.dev/articles/ttfb)), the first piece of content to render ([First Contentful Paint](https://web.dev/articles/fcp)), and the largest visible content of the app to render ([Largest Contentful Paint](https://web.dev/articles/lcp)).
+### И многое другое... {/*and-more*/}
 
-### And more... {/*and-more*/}
+Это лишь несколько примеров возможностей, которые новому приложению необходимо учитывать при создании с нуля. Многие ограничения, с которыми вы столкнетесь, может быть сложно решить, поскольку каждая проблема взаимосвязана с другими и может требовать глубокой экспертизы в областях, с которыми вы, возможно, не знакомы.
 
-These are just a few examples of the features a new app will need to consider when building from scratch. Many limitations you'll hit can be difficult to solve as each problem is interconnected with the others and can require deep expertise in problem areas you may not be familiar with. 
-
-If you don't want to solve these problems on your own, you can [get started with a framework](/learn/creating-a-react-app) that provides these features out of the box. 
+Если вы не хотите решать эти проблемы самостоятельно, вы можете [начать с фреймворка](/learn/creating-a-react-app), который предоставляет эти возможности из коробки.
